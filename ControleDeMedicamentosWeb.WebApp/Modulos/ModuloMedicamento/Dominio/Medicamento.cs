@@ -1,6 +1,8 @@
 using ControleDeMedicamentosWeb.WebApp.Compartilhado.Dominio;
 using ControleDeMedicamentosWeb.WebApp.Modulos.ModuloFornecedor.Dominio;
 
+namespace ControleDeMedicamentosWeb.WebApp.Modulos.ModuloMedicamento.Dominio;
+
 public class Medicamento : EntidadeBase<Medicamento>
 {
     public string Nome { get; set; } = string.Empty;
