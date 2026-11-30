@@ -11,5 +11,6 @@ public static class InjecaoDependencia
         services.AddScoped<ServicoFornecedor>();
         services.AddScoped<ServicoPaciente>();
         services.AddScoped<ServicoFuncionario>();
+        // services.AddScoped<ServicoMedicamento>();
     }
 }
