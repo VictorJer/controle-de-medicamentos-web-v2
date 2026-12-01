@@ -1,5 +1,6 @@
 using ControleDeMedicamentosWeb.WebApp.Modulos.ModuloFornecedor.Aplicacao;
 using ControleDeMedicamentosWeb.WebApp.Modulos.ModuloFuncionario.Aplicacao;
+using ControleDeMedicamentosWeb.WebApp.Modulos.ModuloMedicamento.Aplicacao;
 using ControleDeMedicamentosWeb.WebApp.Modulos.ModuloPaciente.Aplicacao;
 
 namespace ControleDeMedicamentosWeb.WebApp.Compartilhado.Aplicacao;
@@ -11,6 +12,6 @@ public static class InjecaoDependencia
         services.AddScoped<ServicoFornecedor>();
         services.AddScoped<ServicoPaciente>();
         services.AddScoped<ServicoFuncionario>();
-        // services.AddScoped<ServicoMedicamento>();
+        services.AddScoped<ServicoMedicamento>();
     }
 }

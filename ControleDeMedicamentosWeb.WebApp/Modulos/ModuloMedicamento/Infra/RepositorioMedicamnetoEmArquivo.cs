@@ -6,6 +6,6 @@ public class RepositorioMedicamentoEmArquivo : RepositorioBaseEmArquivo<Medicame
     public RepositorioMedicamentoEmArquivo(ContextoJson contexto) : base(contexto) {  }
     protected override List<Medicamento> CarregarRegistros()
     {
-        throw new NotImplementedException();
+        return contexto.Medicamentos;
     }
 }
