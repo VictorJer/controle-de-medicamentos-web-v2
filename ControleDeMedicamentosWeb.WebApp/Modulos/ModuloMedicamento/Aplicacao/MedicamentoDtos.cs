@@ -5,6 +5,7 @@ public record ListarMedicamentoDto(
     string Nome,
     string Descricao,
     Guid IdFornecedor
+    // string NomeFornecedor
 );
 
 public record CadastrarMedicamentoDto(
