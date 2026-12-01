@@ -100,14 +100,14 @@ public class ServicoMedicamento
             )) .ToList();
     }
 
-    public Result<ExcluirMedicamentoDto> SelecionarPorId(Guid id)
+    public Result<DetalhesMedicamentoDto> SelecionarPorId(Guid id)
     {
         Medicamento? medicamento = repositorioMedicamento.SelecionarPorId(id);
 
         if (medicamento == null)
             return Result.Fail("Medicamento não encontrado.");
 
-        return Result.Ok(new ExcluirMedicamentoDto(
+        return Result.Ok(new DetalhesMedicamentoDto(
             medicamento.Id,
             medicamento.Nome,
             medicamento.Descricao,

@@ -27,3 +27,10 @@ public record ExcluirMedicamentoDto(
     string Descricao,
     Guid IdFornecedor
 );
+
+public record DetalhesMedicamentoDto(
+    Guid Id,
+    string Nome,
+    string Descricao,
+    Guid IdFornecedor
+);

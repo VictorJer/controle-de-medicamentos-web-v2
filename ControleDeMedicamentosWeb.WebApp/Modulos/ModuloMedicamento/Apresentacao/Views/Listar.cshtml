@@ -1,0 +1,65 @@
+@model List<ControleDeMedicamentosWeb.WebApp.Modulos.ModuloMedicamento.Apresentacao.ListarMedicamentoViewModel>
+
+@{
+    Layout = "_Layout";
+    ViewBag.Titulo = "Medicamentos";
+}
+
+@if (TempData["MensagemErro"] is string mensagemErro)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @mensagemErro
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+}
+
+<section class="supplier-list">
+    <div class="list-toolbar">
+        <div>
+            <span class="section-eyebrow">Cadastros</span>
+            <h2>Medicamentos registrados</h2>
+        </div>
+
+        <a class="btn btn-primary-action" asp-controller="Medicamento" asp-action="Cadastrar">
+            Novo medicamento
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <strong>Nenhum medicamento cadastrado</strong>
+            <p>Cadastre o primeiro medicamento para começar.</p>
+            <a class="btn btn-primary-action" asp-controller="Medicamento" asp-action="Cadastrar">Cadastrar medicamento</a>
+        </div>
+    }
+    else
+    {
+        <div class="supplier-table-wrap">
+            <table class="table supplier-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var medicamento in Model)
+                    {
+                        <tr>
+                            <td><strong>@medicamento.Nome</strong></td>
+                            <td>@medicamento.Descricao</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a class="btn btn-table-action" asp-controller="Medicamento" asp-action="Editar" asp-route-id="@medicamento.Id">Editar</a>
+                                    <a class="btn btn-table-action btn-table-danger" asp-controller="Medicamento" asp-action="Excluir" asp-route-id="@medicamento.Id">Excluir</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

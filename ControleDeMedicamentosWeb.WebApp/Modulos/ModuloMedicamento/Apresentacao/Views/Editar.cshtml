@@ -1,0 +1,50 @@
+@model ControleDeMedicamentosWeb.WebApp.Modulos.ModuloMedicamento.Apresentacao.EditarMedicamentoViewModel
+
+@{
+    Layout = "_Layout";
+    ViewBag.Titulo = "Editar medicamento";
+}
+
+<section class="form-page">
+    <div class="form-toolbar">
+        <div>
+            <span class="section-eyebrow">Atualização cadastral</span>
+            <h2>Editar dados do medicamento</h2>
+        </div>
+        <a class="btn btn-secondary-action" asp-controller="Medicamento" asp-action="Listar">Voltar à listagem</a>
+    </div>
+
+    <div class="form-card">
+        <form asp-controller="Medicamento" asp-action="Editar" method="post" novalidate>
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="form-grid">
+                <div class="form-field form-field-wide">
+                    <label asp-for="Nome" class="form-label">Nome</label>
+                    <input asp-for="Nome" class="form-control app-form-control" />
+                    <span asp-validation-for="Nome" class="text-danger form-validation"></span>
+                </div>
+
+                <div class="form-field form-field-wide">
+                    <label asp-for="Descricao" class="form-label">Descrição</label>
+                    <textarea asp-for="Descricao" class="form-control app-form-control" rows="4"></textarea>
+                    <span asp-validation-for="Descricao" class="text-danger form-validation"></span>
+                </div>
+
+                <div class="form-field form-field-wide">
+                    <label asp-for="IdFornecedor" class="form-label">Fornecedor</label>
+                    <select asp-for="IdFornecedor" asp-items="Model.Fornecedores" class="form-control app-form-control">
+                        <option value="">Selecione um fornecedor</option>
+                    </select>
+                    <span asp-validation-for="IdFornecedor" class="text-danger form-validation"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-secondary-action" asp-controller="Medicamento" asp-action="Listar">Cancelar</a>
+                <button type="submit" class="btn btn-primary-action">Salvar alterações</button>
+            </div>
+        </form>
+    </div>
+</section>
