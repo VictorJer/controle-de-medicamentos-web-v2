@@ -10,11 +10,12 @@ public class FuncionarioController(ServicoFuncionario servicoFuncionario, IMappe
     [HttpGet]
     public ActionResult Listar()
     {
-        var dto = servicoFuncionario.SelecionarTodos();
+        List<ListarFuncionarioDto> listarDtos = servicoFuncionario.SelecionarTodos();
 
-        var vm = mapper.Map<ListarFuncionarioViewModel>(dto);
+        List<ListarFuncionarioViewModel> listarVm =
+            mapper.Map<List<ListarFuncionarioViewModel>>(listarDtos);
 
-        return View(vm);
+        return View(listarVm);
     }
 
     [HttpGet]
